@@ -11,7 +11,7 @@ jobs:
         id: label-cache
         with:
           path: build
-          key: label-${{ hashFiles('label.txt) }}
+         key: label-${{ hashFiles('label.txt) }}
       - name: Build label
         if: steps.label-cache.outputs.cache-hit != 'true'
         run: |
