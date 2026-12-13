@@ -1,7 +1,6 @@
 permissions:
   contents: read
 
-
 jobs:
   label:
     runs-on: ubuntu-latest
