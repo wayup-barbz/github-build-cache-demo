@@ -1,0 +1,21 @@
+permissions:
+  contents: read
+
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/cache@v4
+        id: label-cache
+        with:
+          path: build
+          key: label-${{ hashFiles('label.txt) }}
+      - name: Build label
+        if: steps.label-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p build
+          tr '[:lower:]' '[:upper:]' < label.txt > build/label.txt
+      - name: Show final label
+        run: cat build/label.txt
